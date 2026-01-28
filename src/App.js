@@ -113,6 +113,7 @@ function Footer() {
   const closeHour = 22;
   const isOpen = hour >= openHour && hour <= closeHour;
   console.log(isOpen)
+  
 
 
   return (
