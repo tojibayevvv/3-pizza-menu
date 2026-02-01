@@ -45,7 +45,7 @@ const pizzaData = [
 
 function App() {
   return (
-    <div className="container"> 
+    <div className="container">
       <Header />
       <Menu />
       <Footer />
@@ -66,17 +66,15 @@ function Header() {
 function Menu() {
   return (
     <>
-      <div className="menu">
+      <main className="menu">
         <h2>Our Menu</h2>
-      </div>
 
-      <ul className="pizzas">
-        {pizzaData.map((pizza) => (
-          <Pizza
-            pizzaObj={pizza}
-          />
-        ))}
-      </ul>
+        <ul className="pizzas">
+          {pizzaData.map((pizza) => (
+            <Pizza pizzaObj={pizza} key={pizza.name} />
+          ))}
+        </ul>
+      </main>
 
       {/* <Pizza
         name="Pizza Spinaci"
@@ -100,29 +98,33 @@ function Pizza(props) {
   return (
     <li className="pizza">
       <img src={props.pizzaObj.photoName} alt={props.pizzaObj.name} />
-      <h2>{props.pizzaObj.name}</h2>
-      <p>{props.pizzaObj.ingredients}</p>
-      <span>{props.pizzaObj.price}</span>
+      <div>
+        <h3>{props.pizzaObj.name}</h3>
+        <p>{props.pizzaObj.ingredients}</p>
+        <span>{props.pizzaObj.price}</span>
+      </div>
     </li>
   );
 }
 
 function Footer() {
   const hour = new Date().getHours();
-  const openHour = 12;
+  const openHour = 9;
   const closeHour = 22;
   const isOpen = hour >= openHour && hour <= closeHour;
-  console.log(isOpen)
-  
-
+  console.log(isOpen);
 
   return (
     <footer className="footer">
-       {isOpen && (
+      {isOpen ? (
         <div className="order">
           <p>We're open until {closeHour}:00. Come visit us or order online.</p>
           <button className="btn">Order</button>
         </div>
+      ) : (
+        <p>
+          We're happy to welcome you between {openHour}:00 and {closeHour}:00
+        </p>
       )}
     </footer>
   );
