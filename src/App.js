@@ -72,10 +72,7 @@ function Menu() {
         <ul className="pizzas">
           {pizzaData.map((pizza) => (
             <Pizza
-              name={pizza.name}
-              ingredients={pizza.ingredients}
-              photoName={pizza.photoName}
-              price={pizza.price}
+              pizzaObj={pizza}
               key={pizza.name}
             />
           ))}
@@ -99,16 +96,16 @@ function Menu() {
   );
 }
 
-function Pizza({ photoName, name, ingredients, price }) {
+function Pizza({ pizzaObj }) {
   // if(props.pizzaObj.soldOut) return null
 
   return (
-    <li className="pizza">
-      <img src={photoName} alt={name} />
+    <li className={`pizza ${pizzaObj.soldOut ? "sold-out" : ""}`}>
+      <img src={pizzaObj.photoName} alt={pizzaObj.name} />
       <div>
-        <h3>{name}</h3>
-        <p>{ingredients}</p>
-        <span>{price}</span>
+        <h3>{pizzaObj.name}</h3>
+        <p>{pizzaObj.ingredients}</p>
+        <span>{pizzaObj.soldOut ? "SOLD OUT": pizzaObj.price}</span>
       </div>
     </li>
   );
